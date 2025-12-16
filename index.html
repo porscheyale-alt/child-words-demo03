@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏘️ 儿童社区识字探索 🏘️</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏘️ 儿童社区识字探索 🏘️</h1>
+
+        <!-- API密钥设置 -->
+        <div class="api-settings">
+            <input type="password" id="apiKeyInput" placeholder="请输入 Nano Banana Pro API 密钥">
+            <button id="saveApiKey">保存密钥</button>
+            <span id="apiKeyStatus" class="status-text"></span>
+        </div>
+
+        <!-- 社区地图 - 可点击的地点 -->
+        <div class="community-map">
+            <h2>选择一个社区地点去探索</h2>
+            <div class="places-grid">
+                <div class="place-card" data-place="超市">
+                    <div class="place-icon">🛒</div>
+                    <span class="place-name">超市</span>
+                </div>
+                <div class="place-card" data-place="医院">
+                    <div class="place-icon">🏥</div>
+                    <span class="place-name">医院</span>
+                </div>
+                <div class="place-card" data-place="公园">
+                    <div class="place-icon">🌳</div>
+                    <span class="place-name">公园</span>
+                </div>
+                <div class="place-card" data-place="学校">
+                    <div class="place-icon">🏫</div>
+                    <span class="place-name">学校</span>
+                </div>
+                <div class="place-card" data-place="家庭">
+                    <div class="place-icon">🏠</div>
+                    <span class="place-name">家庭</span>
+                </div>
+                <div class="place-card" data-place="动物园">
+                    <div class="place-icon">🦁</div>
+                    <span class="place-name">动物园</span>
+                </div>
+                <div class="place-card" data-place="消防站">
+                    <div class="place-icon">🚒</div>
+                    <span class="place-name">消防站</span>
+                </div>
+                <div class="place-card" data-place="图书馆">
+                    <div class="place-icon">📚</div>
+                    <span class="place-name">图书馆</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 词汇展示区 - 选择地点后显示 -->
+        <div class="vocabulary-display" id="vocabularyDisplay" style="display: none;">
+            <h2 id="placeTitle">地点名称</h2>
+            <div class="vocabulary-categories">
+                <div class="vocab-category">
+                    <h3>🎯 核心词汇</h3>
+                    <div class="vocab-list" id="coreWords"></div>
+                </div>
+                <div class="vocab-category">
+                    <h3>📦 常见物品</h3>
+                    <div class="vocab-list" id="itemWords"></div>
+                </div>
+                <div class="vocab-category">
+                    <h3>🏞️ 环境设施</h3>
+                    <div class="vocab-list" id="envWords"></div>
+                </div>
+            </div>
+
+            <!-- 生成表单 -->
+            <div class="generator-form">
+                <h3>生成识字小报</h3>
+                <input type="text" id="titleInput" placeholder="输入小报标题（或点击下方建议）">
+                <div class="title-suggestions" id="titleSuggestions"></div>
+                <button id="generateBtn">✨ 生成识字小报</button>
+            </div>
+        </div>
+
+        <!-- 进度显示 -->
+        <div class="progress" id="progress" style="display: none;">
+            <div class="progress-content">
+                <div class="progress-bar"></div>
+                <span class="progress-text">AI正在绘制中，请稍候...</span>
+            </div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div class="result" id="result" style="display: none;">
+            <h2>🎉 生成完成！</h2>
+            <div class="image-container">
+                <img id="generatedImage" alt="生成的识字小报">
+                <div class="image-overlay">Result Review</div>
+            </div>
+            <div class="result-actions">
+                <button id="downloadBtn">💾 下载图片</button>
+                <button id="generateMoreBtn">🔄 生成更多</button>
+                <button id="newPlaceBtn">🏘️ 探索新地点</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载所有JS文件 -->
+    <script src="js/pinyinHelper.js"></script>
+    <script src="js/themeVocabulary.js"></script>
+    <script src="js/promptGenerator.js?v=6"></script>
+    <script src="js/proxy.js"></script>
+    <script src="js/nanoBananaAPI.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+</body>
+</html>
